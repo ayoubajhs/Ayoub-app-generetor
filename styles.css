@@ -1,0 +1,38 @@
+/* Bug Demo CSS file with intentional bugs */
+
+/* Bug 1: Performance issue - inefficient selectors */
+.container div div div {
+    margin: 10px;
+}
+
+/* Bug 2: Security issue - CSS injection vulnerability */
+.user-item {
+    background-color: expression(alert('XSS')); /* IE-specific vulnerability */
+}
+
+/* Bug 3: Logic error - conflicting styles */
+.button {
+    background-color: blue;
+    background-color: red; /* This overrides the blue */
+}
+
+/* Bug 4: Accessibility issue - poor contrast */
+.text {
+    color: #cccccc; /* Light gray on white background - poor contrast */
+    background-color: white;
+}
+
+/* Bug 5: Performance issue - expensive animations */
+.expensive-animation {
+    transition: all 0.3s ease; /* Animates ALL properties */
+}
+
+/* Bug 6: Logic error - broken layout */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    /* Missing: box-sizing: border-box; */
+    padding: 20px;
+    /* This can cause horizontal overflow */
+}
